@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeDex Lab | My Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>⚡ PokeDex Lab</h1>
+        <p class="pokedex-subtitle">Guess by the silhouette and challenge your memory. Achieve the highest win streak!</p>
+        <div class="search-container">
+            <input type="text" id="search-input" class="input" placeholder="ENTER POKÉMON...">
+            <button id="search-btn" class="spotify-home-button" aria-label="Search">
+                <span class="button-icon-wrapper">
+                    <svg role="img" aria-hidden="true" class="spotify-icon" viewBox="0 0 24 24">
+                        <path d="M10.25 3.75a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm-8.5 6.5a8.5 8.5 0 1 1 15.176 5.262l4.749 4.749a1 1 0 0 1-1.414 1.414l-4.749-4.749A8.5 8.5 0 0 1 1.75 10.25z"></path>
+                    </svg>
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="spotify-section">
+            <h2 class="section-title">PokeDex Database</h2>
+            <section id="games-container" class="games-grid">
+                </section>
+        </div>
+    </main>
+
+    <div class="pagination-container">
+        <button id="prev-btn" disabled>Previous</button>
+        <button id="next-btn">Next</button>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+/* ========================================================
+   🟢 GENERAL CONFIGURATION (SPOTIFY STYLE)
+   ======================================================== */
+body {
+    background-color: #121212; 
+    color: #ffffff;
+    font-family: 'Circular', 'Inter', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 20px 40px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    color: #fff;
+    line-height: 1.2;
+    font-weight: 800;
+    font-size: 54px;
+    margin-bottom: 5px;
+    letter-spacing: -1.5px;
+}
+
+.pokedex-subtitle {
+    color: #b3b3b3;
+    font-size: 15px;
+    margin-top: 0px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+/* 🔍 INTERACTIVE SEARCH CONTAINER (CHATTY-SNAKE STYLE) */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+    padding-top: 15px;
+}
+
+.search-container .input {
+    background-color: #242424;
+    border: 1ex solid transparent;
+    border-top-width: 1.7em;
+    margin: 0;
+    padding: 0 10px;
+    color: #242424;
+    outline: 7px solid #242424;
+    height: 30px;
+    font-size: 16px;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    width: 250px;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.search-container .input:hover,
+.search-container .input:focus {
+    border-top-width: 0.2em;
+    background-color: #ffffff;
+    color: #121212;
+    outline: 7px solid #242424;
+}
+
+/* 🟢 SPOTIFY HOME BUTTON ICON-ONLY */
+.spotify-home-button {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    width: 48px;  
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.button-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.spotify-icon {
+    width: 24px;
+    height: 24px;
+    fill: #b3b3b3; 
+    transition: fill 0.2s ease, transform 0.2s ease;
+}
+
+.spotify-home-button:hover .spotify-icon {
+    fill: #ffffff; 
+    transform: scale(1.06); 
+}
+
+.spotify-home-button:active .spotify-icon {
+    transform: scale(0.95);
+    fill: #b3b3b3;
+}
+
+/* ========================================================
+   🎴 INTERFACE CONTENT (SPOTIFY ALBUMS GRID)
+   ======================================================== */
+.spotify-section {
+    max-width: 1250px;
+    margin: 40px auto 0 auto;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 24px;
+}
+
+.game-card {
+    background-color: #181818; 
+    border-radius: 8px;
+    padding: 16px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    text-align: left;
+}
+
+.game-card:hover {
+    background-color: #282828; 
+}
+
+.game-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background-color: #242424; 
+    border-radius: 6px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.game-card h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.poke-id {
+    color: #b3b3b3; 
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.poke-tipo {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: #2a2a2a;
+    color: #b3b3b3;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================================
+   ⏭️ PAGINATION BUTTONS (MULTIMEDIA CONTROLS)
+   ======================================================== */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 40px 0;
+}
+
+.pagination-container button {
+    padding: 12px 24px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.pagination-container button:hover:not(:disabled) {
+    background-color: #f6f6f6;
+    transform: scale(1.04);
+}
+
+.pagination-container button:disabled {
+    background-color: #242424;
+    color: #727272;
+    cursor: not-allowed;
+}
+
+.loading-container {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.loading-gif {
+    width: 80px;
+    height: auto;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #b3b3b3;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+}
+
+.error-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.6; }
+}
