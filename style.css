@@ -1,10 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
 /* ========================================================
-   🟢 GENERAL CONFIGURATION (SPOTIFY STYLE)
+   🟢 CONFIGURACIÓN GENERAL (ESTILO SPOTIFY)
    ======================================================== */
+:root {
+    --type-normal: #A8A77A;
+    --type-fire: #EE8130;
+    --type-water: #6390F0;
+    --type-electric: #F7D02C;
+    --type-grass: #7AC74C;
+    --type-ice: #96D9D6;
+    --type-fighting: #C22E28;
+    --type-poison: #A33EA1;
+    --type-ground: #E2BF65;
+    --type-flying: #A98FF3;
+    --type-psychic: #F95587;
+    --type-bug: #A6B91A;
+    --type-rock: #B8A038;
+    --type-ghost: #705898;
+    --type-dragon: #6F35FC;
+    --type-dark: #705746;
+    --type-steel: #B7B7CE;
+    --type-fairy: #D685AD;
+}
+
 body {
-    background-color: #121212; 
+    background-color: #121212; /* El negro profundo de Spotify */
     color: #ffffff;
-    font-family: 'Circular', 'Inter', 'Segoe UI', sans-serif;
+    font-family: 'Inter', 'Circular', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 20px 40px;
 }
@@ -15,31 +38,22 @@ header {
 }
 
 h1 {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Outfit', SpaceGrotesk-Light, sans-serif;
     color: #fff;
     line-height: 1.2;
     font-weight: 800;
-    font-size: 54px;
-    margin-bottom: 5px;
-    letter-spacing: -1.5px;
+    font-size: 48px;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
 }
 
-.pokedex-subtitle {
-    color: #b3b3b3;
-    font-size: 15px;
-    margin-top: 0px;
-    margin-bottom: 25px;
-    font-weight: 500;
-    font-family: 'Inter', sans-serif;
-}
-
-/* 🔍 INTERACTIVE SEARCH CONTAINER (CHATTY-SNAKE STYLE) */
+/* 🔍 BUSCADOR INTERACTIVO "CHATTY-SNAKE" (Integrado perfectamente) */
 .search-container {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 15px;
-    margin-top: 10px;
+    margin-top: 20px;
     padding-top: 15px;
 }
 
@@ -68,12 +82,12 @@ h1 {
     outline: 7px solid #242424;
 }
 
-/* 🟢 SPOTIFY HOME BUTTON ICON-ONLY */
+/* 🟢 BOTÓN CIRCULAR ESTILO SPOTIFY (ICON-ONLY) */
 .spotify-home-button {
-    background-color: transparent;
+    background-color: transparent; /* Fondo transparente por defecto */
     border: none;
     padding: 0;
-    width: 48px;  
+    width: 48px;  /* Tamaño exacto del contenedor circular en Spotify */
     height: 48px;
     display: flex;
     align-items: center;
@@ -83,6 +97,7 @@ h1 {
     transition: all 0.2s ease;
 }
 
+/* El contenedor del SVG que ayuda a centrarlo */
 .button-icon-wrapper {
     display: flex;
     align-items: center;
@@ -91,25 +106,30 @@ h1 {
     height: 100%;
 }
 
+/* El icono SVG con el color gris tenue de Spotify y tamaño nativo */
 .spotify-icon {
     width: 24px;
     height: 24px;
-    fill: #b3b3b3; 
+    fill: #b3b3b3; /* El color gris clásico de los iconos inactivos en Spotify */
     transition: fill 0.2s ease, transform 0.2s ease;
 }
 
+/* 🔥 EFECTOS INTERACTIVOS (HOVER) */
+
+/* Cuando pasás el mouse por arriba del botón */
 .spotify-home-button:hover .spotify-icon {
-    fill: #ffffff; 
-    transform: scale(1.06); 
+    fill: #ffffff; /* El icono se ilumina a blanco puro */
+    transform: scale(1.04); /* Crece un poquitito de forma sutil */
 }
 
+/* Cuando hacés click en el botón */
 .spotify-home-button:active .spotify-icon {
-    transform: scale(0.95);
+    transform: scale(0.96); /* Se encoge un poquito simulando el "click" físico */
     fill: #b3b3b3;
 }
 
 /* ========================================================
-   🎴 INTERFACE CONTENT (SPOTIFY ALBUMS GRID)
+   🎴 INTERFAZ DE CONTENIDO (SPOTIFY ALBUMS GRID)
    ======================================================== */
 .spotify-section {
     max-width: 1250px;
@@ -117,7 +137,6 @@ h1 {
 }
 
 .section-title {
-    font-family: 'Outfit', sans-serif;
     font-size: 24px;
     font-weight: 700;
     margin-bottom: 20px;
@@ -130,8 +149,9 @@ h1 {
     gap: 24px;
 }
 
+/* Tarjeta al estilo playlist/álbum de Spotify */
 .game-card {
-    background-color: #181818; 
+    background-color: #181818; /* Gris intermedio de Spotify */
     border-radius: 8px;
     padding: 16px;
     transition: background-color 0.3s ease;
@@ -139,25 +159,28 @@ h1 {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start; 
+    align-items: flex-start; /* Alineado a la izquierda como en Spotify */
     text-align: left;
 }
 
+/* Cuando pasás el mouse por encima de la tarjeta */
 .game-card:hover {
-    background-color: #282828; 
+    background-color: #282828; /* Se aclara sutilmente */
 }
 
+/* Contenedor de la imagen para simular la portada del disco */
 .game-card img {
     width: 100%;
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
-    background-color: #242424; 
+    background-color: #242424; /* Fondo para que resalte el sprite */
     border-radius: 6px;
     margin-bottom: 16px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.5);
 }
 
+/* Nombre del Pokémon (Título del tema) */
 .game-card h3 {
     margin: 0 0 4px 0;
     font-size: 16px;
@@ -169,14 +192,16 @@ h1 {
     width: 100%;
 }
 
+/* ID del Pokémon (Artista / Subtítulo) */
 .poke-id {
-    color: #b3b3b3; 
+    color: #b3b3b3; /* El gris de texto secundario de Spotify */
     font-size: 14px;
     font-weight: 500;
     margin-bottom: 8px;
     display: block;
 }
 
+/* Badge de Tipo adaptado sutilmente */
 .poke-tipo {
     display: inline-block;
     padding: 4px 10px;
@@ -185,12 +210,31 @@ h1 {
     font-weight: 700;
     text-transform: uppercase;
     background-color: #2a2a2a;
-    color: #b3b3b3;
+    color: #ffffff;
     letter-spacing: 0.5px;
 }
 
+.type-normal { background-color: var(--type-normal); color: #ffffff; }
+.type-fire { background-color: var(--type-fire); color: #ffffff; }
+.type-water { background-color: var(--type-water); color: #ffffff; }
+.type-electric { background-color: var(--type-electric); color: #121212; }
+.type-grass { background-color: var(--type-grass); color: #ffffff; }
+.type-ice { background-color: var(--type-ice); color: #121212; }
+.type-fighting { background-color: var(--type-fighting); color: #ffffff; }
+.type-poison { background-color: var(--type-poison); color: #ffffff; }
+.type-ground { background-color: var(--type-ground); color: #ffffff; }
+.type-flying { background-color: var(--type-flying); color: #ffffff; }
+.type-psychic { background-color: var(--type-psychic); color: #ffffff; }
+.type-bug { background-color: var(--type-bug); color: #121212; }
+.type-rock { background-color: var(--type-rock); color: #ffffff; }
+.type-ghost { background-color: var(--type-ghost); color: #ffffff; }
+.type-dragon { background-color: var(--type-dragon); color: #ffffff; }
+.type-dark { background-color: var(--type-dark); color: #ffffff; }
+.type-steel { background-color: var(--type-steel); color: #121212; }
+.type-fairy { background-color: var(--type-fairy); color: #ffffff; }
+
 /* ========================================================
-   ⏭️ PAGINATION BUTTONS (MULTIMEDIA CONTROLS)
+   ⏭️ BOTONES DE PAGINACIÓN (CONTROLES MULTIMEDIA)
    ======================================================== */
 .pagination-container {
     display: flex;
@@ -222,6 +266,7 @@ h1 {
     cursor: not-allowed;
 }
 
+/* Contenedor del GIF de carga */
 .loading-container {
     grid-column: 1 / -1;
     text-align: center;
@@ -234,22 +279,826 @@ h1 {
     animation: pulse 1.5s infinite ease-in-out;
 }
 
-.loading {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: #b3b3b3;
-    font-size: 16px;
-    font-family: 'Inter', sans-serif;
-}
-
-.error-box {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 40px;
-}
-
 @keyframes pulse {
     0% { transform: scale(0.95); opacity: 0.6; }
     50% { transform: scale(1.05); opacity: 1; }
     100% { transform: scale(0.95); opacity: 0.6; }
+}
+
+/* 🏷️ TAGS DE FILTRO ESTILO SPOTIFY */
+.tags-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 900px;
+    padding: 0 10px;
+}
+
+.tag-btn {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-transform: capitalize;
+    font-family: 'Inter', sans-serif;
+}
+
+.tag-btn:hover {
+    background-color: #3e3e3e;
+    transform: scale(1.05);
+}
+
+.tag-btn.active {
+    background-color: #1db954; /* El verde clásico de Spotify */
+    color: #ffffff;
+}
+
+/* 🎴 MODAL DE ESTADÍSTICAS */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background-color: #181818;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    z-index: 1001;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+    border: 1px solid #282828;
+}
+
+.modal.hidden .modal-content {
+    transform: translateY(20px);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #b3b3b3;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+}
+
+/* Detalles del Pokémon dentro del modal */
+.pokemon-detail-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.pokemon-detail-header img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+    margin-bottom: 12px;
+}
+
+.pokemon-detail-header h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+}
+
+.pokemon-detail-header .poke-id {
+    font-size: 16px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+.pokemon-detail-header .types-wrapper {
+    display: flex;
+    gap: 8px;
+}
+
+/* Stats Styling */
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-item {
+    display: grid;
+    grid-template-columns: 110px 40px 1fr;
+    align-items: center;
+    font-size: 14px;
+}
+
+.stat-name {
+    color: #b3b3b3;
+    font-weight: 600;
+    text-transform: capitalize;
+    font-family: 'Inter', sans-serif;
+}
+
+.stat-value {
+    text-align: right;
+    font-weight: 700;
+    padding-right: 10px;
+    font-family: 'Inter', sans-serif;
+}
+
+.stat-bar-bg {
+    background-color: #282828;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background-color: #1db954; /* default verde spotify */
+    width: 0%;
+    transition: width 0.8s ease-in-out;
+}
+
+/* ⚠️ ERROR BOX */
+.error-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #181818;
+    border-radius: 8px;
+    border: 1px solid #333333;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.error-box p.error {
+    color: #ff5a5f;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.error-box button {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.error-box button:hover {
+    background-color: #e6e6e6;
+    transform: scale(1.04);
+}
+
+/* ========================================================
+   🎮 BANNER PROMOCIONAL INTERACTIVO DEL JUEGO (SPOTIFY MIX)
+   ======================================================== */
+.game-promo-banner {
+    max-width: 1250px;
+    margin: 20px auto;
+    background: linear-gradient(135deg, #1db954 0%, #0b5e28 100%);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-content {
+    max-width: 65%;
+    z-index: 2;
+}
+
+.promo-tag {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.promo-content h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+.promo-content p {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.promo-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+.promo-btn:hover {
+    background-color: #f6f6f6;
+    transform: scale(1.05);
+}
+
+.promo-image {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.silhouette-circle {
+    width: 120px;
+    height: 120px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px dashed rgba(255, 255, 255, 0.4);
+    animation: rotate-dashed 20s linear infinite;
+}
+
+@keyframes rotate-dashed {
+    100% { transform: rotate(360deg); }
+}
+
+.question-mark {
+    font-family: 'Outfit', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.6);
+    animation: pulse-q 2s ease-in-out infinite;
+}
+
+@keyframes pulse-q {
+    0% { transform: scale(0.9); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.5; }
+}
+
+/* ========================================================
+   🎲 ESTILOS DEL MINIJUEGO DE TRIVIA
+   ======================================================== */
+.game-content {
+    max-width: 500px !important;
+}
+
+.game-title {
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.game-image-wrapper {
+    width: 200px;
+    height: 200px;
+    background-color: #242424;
+    border-radius: 50%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 4px 12px rgba(0,0,0,0.5);
+    border: 2px solid #333333;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+/* Silueta oscura para el juego */
+.game-silhouette {
+    filter: brightness(0) !important;
+}
+
+.game-choices {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.game-choices button {
+    background-color: #242424;
+    color: #ffffff;
+    border: 2px solid #3e3e3e;
+    border-radius: 8px;
+    padding: 14px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: capitalize;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.game-choices button:hover:not(:disabled) {
+    background-color: #333333;
+    border-color: #1db954;
+    transform: translateY(-2px);
+}
+
+/* Estados de los botones de opciones */
+.choice-correct {
+    background-color: #1db954 !important;
+    border-color: #1db954 !important;
+    color: #ffffff !important;
+    animation: bounce-correct 0.5s ease-in-out;
+}
+
+.choice-incorrect {
+    background-color: #ff5a5f !important;
+    border-color: #ff5a5f !important;
+    color: #ffffff !important;
+    animation: shake-incorrect 0.5s ease-in-out;
+}
+
+@keyframes bounce-correct {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes shake-incorrect {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.game-status-bar {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #282828;
+    padding-top: 15px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #b3b3b3;
+    margin-top: 10px;
+}
+
+.game-status-bar strong {
+    color: #ffffff;
+}
+
+/* ========================================================
+   ✨ BOTÓN SHINY EN EL MODAL DE DETALLES
+   ======================================================== */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    z-index: 10;
+    position: relative;
+}
+
+.btn-modal-action {
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-shiny-toggle {
+    background-color: #282828;
+    color: #b3b3b3;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #3e3e3e;
+}
+
+.btn-shiny-toggle:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: scale(1.1);
+}
+
+.btn-shiny-toggle.active {
+    background-color: #ffffff;
+    color: #121212;
+    border-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+.btn-shiny-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* ========================================================
+   ✨ EFECTO DE PARTICULAS Y DESTELLOS SHINY
+   ======================================================= */
+.pokemon-detail-header {
+    position: relative;
+}
+
+.sparkle-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+    background-color: #f1c40f;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #f1c40f, 0 0 20px #f39c12;
+    opacity: 0;
+    animation: sparkle-move 1.5s linear infinite;
+}
+
+@keyframes sparkle-move {
+    0% {
+        transform: translateY(120px) translateX(0) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-20px) translateX(var(--x-move, 20px)) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ========================================================
+   💚 BOTÓN DE FAVORITO EN TARJETAS (ESTILO CORAZÓN SPOTIFY)
+   ======================================================== */
+.btn-heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 5;
+    color: #b3b3b3;
+    font-size: 16px;
+}
+
+.btn-heart:hover {
+    transform: scale(1.15);
+    background-color: rgba(0, 0, 0, 0.85);
+    color: #ff5a5f;
+}
+
+.btn-heart.active {
+    color: #1db954; /* El verde clásico de Spotify */
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: heartbeat 0.4s ease-out;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3); }
+    60% { transform: scale(0.85); }
+    100% { transform: scale(1); }
+}
+
+/* ========================================================
+   🏰 PANEL FLOTANTE DE EQUIPO (SQUAD PLAYLIST)
+   ======================================================== */
+.squad-panel {
+    position: fixed;
+    bottom: 0;
+    right: 40px;
+    width: 320px;
+    background-color: #181818;
+    border: 1px solid #282828;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-family: 'Inter', sans-serif;
+}
+
+.squad-panel.collapsed {
+    transform: translateY(calc(100% - 50px));
+}
+
+.squad-header {
+    height: 50px;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background-color: #242424;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid #282828;
+}
+
+.squad-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.squad-icon {
+    font-size: 18px;
+}
+
+.squad-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.squad-toggle-btn {
+    background: transparent;
+    border: none;
+    color: #b3b3b3;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.squad-panel:not(.collapsed) .squad-toggle-btn {
+    transform: rotate(180deg);
+}
+
+.squad-content {
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #181818;
+}
+
+.squad-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    background-color: #242424;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.squad-item:hover {
+    background-color: #2e2e2e;
+    border-color: #3e3e3e;
+}
+
+.squad-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.squad-item-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    background-color: #181818;
+    border-radius: 4px;
+    border: 1px solid #282828;
+}
+
+.squad-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: capitalize;
+}
+
+.btn-remove-squad {
+    background: transparent;
+    border: none;
+    color: #b3b3b3;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.btn-remove-squad:hover {
+    color: #ff5a5f;
+}
+
+.squad-empty {
+    color: #b3b3b3;
+    font-size: 13px;
+    text-align: center;
+    padding: 24px 10px;
+    font-style: italic;
+}
+
+/* ========================================================
+   👣 PIE DE PÁGINA PREMIUM (SPOTIFY FOOTER)
+   ======================================================== */
+.spotify-footer {
+    background-color: #121212;
+    border-top: 1px solid #282828;
+    padding: 50px 40px 30px 40px;
+    margin-top: 60px;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-columns {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.footer-column h4 {
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: -0.2px;
+}
+
+.footer-column p {
+    color: #b3b3b3;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #b3b3b3;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-column ul li a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    max-width: 1250px;
+    margin: 50px auto 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #282828;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #727272;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ========================================================
+   📱 RESPONSIVIDAD PARA PIE DE PÁGINA Y PANEL
+   ======================================================== */
+@media (max-width: 768px) {
+    .game-promo-banner {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 20px;
+    }
+    .promo-content {
+        max-width: 100%;
+    }
+    .promo-image {
+        width: 100px;
+        height: 100px;
+    }
+    .silhouette-circle {
+        width: 90px;
+        height: 90px;
+    }
+    .question-mark {
+        font-size: 48px;
+    }
+    .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .squad-panel {
+        right: 20px;
+        width: 280px;
+    }
 }

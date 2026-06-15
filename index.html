@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PokeDex Lab | My Portfolio</title>
+    <!-- Google Fonts for premium design -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,25 +14,51 @@
 
     <header>
         <h1>⚡ PokeDex Lab</h1>
-        <p class="pokedex-subtitle">Guess by the silhouette and challenge your memory. Achieve the highest win streak!</p>
         <div class="search-container">
             <input type="text" id="search-input" class="input" placeholder="ENTER POKÉMON...">
             
             <button id="search-btn" class="spotify-home-button" aria-label="Search" title="Search Pokémon">
                 <span class="button-icon-wrapper">
+                    <!-- Stylized search magnifying glass icon -->
                     <svg role="img" aria-hidden="true" class="spotify-icon" viewBox="0 0 24 24">
-                        <path d="M10.25 3.75a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm-8.5 6.5a8.5 8.5 0 1 1 15.176 5.262l4.749 4.749a1 1 0 0 1-1.414 1.414l-4.749-4.749A8.5 8.5 0 0 1 1.75 10.25z"></path>
+                        <path d="M10.25 3.75a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm-8.5 6.5a8.5 8.5 0 1 1 15.185 5.275l4.57 4.57a1 1 0 0 1-1.414 1.414l-4.57-4.57A8.5 8.5 0 0 1 1.75 10.25z"></path>
+                    </svg>
+                </span>
+            </button>
+
+            <!-- Surprise Me (Random) Button styled like Spotify Shuffle -->
+            <button id="surprise-btn" class="spotify-home-button" aria-label="Surprise Me" title="Random Pokémon">
+                <span class="button-icon-wrapper">
+                    <svg role="img" aria-hidden="true" class="spotify-icon" viewBox="0 0 24 24">
+                        <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"></path>
                     </svg>
                 </span>
             </button>
         </div>
+        <!-- Type Tags Filtering Container -->
+        <div id="type-tags" class="tags-container"></div>
     </header>
 
     <main>
+        <!-- Interactive Trivia Game Promo Banner (Spotify Mix Card style) -->
+        <div class="game-promo-banner" id="game-promo-banner">
+            <div class="promo-content">
+                <span class="promo-tag">PORTFOLIO EXCLUSIVE</span>
+                <h2>🎮 Poke-Guess Trivia!</h2>
+                <p>Who's that Pokémon? Guess from its silhouette and challenge your memory. Reach the highest score streak!</p>
+                <button class="promo-btn" id="start-game-btn">Play Now</button>
+            </div>
+            <div class="promo-image">
+                <div class="silhouette-circle">
+                    <span class="question-mark">?</span>
+                </div>
+            </div>
+        </div>
+
         <div class="spotify-section">
-            <h2 class="section-title" id="section-title">PokeDex Database</h2>
+            <h2 class="section-title" id="section-title">PokeDex Results</h2>
             <section id="games-container" class="games-grid">
-                </section>
+            </section>
         </div>
     </main>
 
@@ -40,6 +67,77 @@
         <button id="next-btn">Next</button>
     </div>
     
+    <!-- Modal for Stats Visualization -->
+    <div id="stats-modal" class="modal hidden">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Trivia Minigame -->
+    <div id="game-modal" class="modal hidden">
+        <div class="modal-overlay" id="game-modal-overlay"></div>
+        <div class="modal-content game-content">
+            <button class="modal-close" id="game-close-btn" aria-label="Close Game">&times;</button>
+            <h2 class="game-title">Who's That Pokémon?</h2>
+            <div class="game-area">
+                <div class="game-image-wrapper">
+                    <img id="game-pokemon-img" class="game-silhouette" src="" alt="Pokémon Silhouette">
+                </div>
+                <div class="game-choices" id="game-choices-container"></div>
+            </div>
+            <div class="game-status-bar">
+                <span class="game-score">Current Streak: <strong id="current-streak">0</strong> 🔥</span>
+                <span class="game-highscore">High Score: <strong id="high-score">0</strong> 🏆</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Squad Panel (Spotify Squad Playlist style) -->
+    <div id="squad-panel" class="squad-panel collapsed">
+        <div class="squad-header" id="squad-header">
+            <div class="squad-header-left">
+                <span class="squad-icon">💚</span>
+                <h3>My Pokémon Squad (<span id="squad-count">0</span>/6)</h3>
+            </div>
+            <button class="squad-toggle-btn" id="squad-toggle-btn" aria-label="Expand/Collapse">▲</button>
+        </div>
+        <div class="squad-content" id="squad-content-list">
+            <!-- Team Pokémon will be injected here -->
+        </div>
+        <!-- Squad Average Stats Panel (Dynamically Calculated) -->
+        <div class="squad-stats-container" id="squad-stats-container">
+            <!-- Avg stats progress bars go here -->
+        </div>
+    </div>
+
+    <!-- Spotify-style Premium Footer -->
+    <footer class="spotify-footer">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h4>⚡ PokeDex Lab</h4>
+                <p>An interactive database for trainers and Pokémon enthusiasts, powered by PokeAPI.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Useful Links</h4>
+                <ul>
+                    <li><a href="#" onclick="location.reload()">Home</a></li>
+                    <li><a href="https://pokeapi.co/" target="_blank" rel="noopener">Official PokeAPI</a></li>
+                    <li><a href="https://github.com/PokeAPI" target="_blank" rel="noopener">GitHub Project</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Developer</h4>
+                <p>Project designed and built with premium Spotify aesthetics to stand out in any web portfolio.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PokeDex Lab. Built with HTML, CSS, and Vanilla JavaScript.</p>
+        </div>
+    </footer>
+
     <script src="app.js"></script>
 </body>
 </html>
